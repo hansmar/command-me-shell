@@ -269,7 +269,7 @@ const Terminal = () => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full bg-transparent text-foreground outline-none caret-transparent font-mono text-sm"
+              className="w-full bg-transparent text-foreground outline-none caret-transparent font-mono text-base sm:text-sm"
               autoFocus
               spellCheck={false}
               autoComplete="off"
