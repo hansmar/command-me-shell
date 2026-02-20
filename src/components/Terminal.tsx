@@ -91,7 +91,7 @@ const COMMANDS: Record<string, string[]> = {
   ],
 };
 
-const WELCOME_ART: string[] = [
+const WELCOME_ART_FULL: string[] = [
   "╔══════════════════════════════════════════════════════╗",
   "║                                                      ║",
   "║   ██╗    ██╗███████╗██╗      ██████╗ ██████╗ ███╗   ███╗███████╗║",
@@ -104,6 +104,12 @@ const WELCOME_ART: string[] = [
   "╚══════════════════════════════════════════════════════╝",
 ];
 
+const WELCOME_ART_COMPACT: string[] = [
+  "╔═══════════════════════╗",
+  "║   W E L C O M E       ║",
+  "╚═══════════════════════╝",
+];
+
 const WELCOME_MESSAGE: string[] = [
   "",
   '  Welcome to my terminal. Type "help" to get started.',
@@ -113,8 +119,11 @@ const WELCOME_MESSAGE: string[] = [
 ];
 
 const Terminal = () => {
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+  const welcomeArt = isMobile ? WELCOME_ART_COMPACT : WELCOME_ART_FULL;
+
   const [lines, setLines] = useState<TerminalLine[]>([
-    ...WELCOME_ART.map((l) => ({ type: "ascii" as const, content: l })),
+    ...welcomeArt.map((l) => ({ type: "ascii" as const, content: l })),
     ...WELCOME_MESSAGE.map((l) => ({ type: "output" as const, content: l })),
   ]);
   const [input, setInput] = useState("");
@@ -124,7 +133,11 @@ const Terminal = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo(0, scrollRef.current.scrollHeight);
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo(0, scrollRef.current.scrollHeight);
+    }
+    // On mobile, ensure input stays visible when keyboard opens
+    inputRef.current?.scrollIntoView({ block: "nearest" });
   }, [lines]);
 
   const focusInput = useCallback(() => {
@@ -203,7 +216,7 @@ const Terminal = () => {
 
   return (
     <div
-      className="relative w-full max-w-4xl mx-auto h-[80vh] bg-background border border-border box-glow animate-flicker overflow-hidden"
+      className="relative w-full max-w-4xl mx-auto h-[100dvh] sm:h-[80vh] bg-background border border-border box-glow animate-flicker overflow-hidden"
       onClick={focusInput}
     >
       {/* CRT scanline overlay */}
@@ -229,7 +242,7 @@ const Terminal = () => {
       {/* Terminal content */}
       <div
         ref={scrollRef}
-        className="h-[calc(100%-2.5rem)] overflow-y-auto p-4 font-mono text-sm leading-relaxed"
+        className="h-[calc(100%-2.5rem)] overflow-y-auto p-2 sm:p-4 font-mono text-xs sm:text-sm leading-relaxed"
       >
         {lines.map((line, i) => (
           <div
@@ -238,7 +251,7 @@ const Terminal = () => {
               line.type === "input"
                 ? "text-primary text-glow"
                 : line.type === "ascii"
-                ? "text-accent text-glow text-xs sm:text-sm"
+                ? "text-accent text-glow text-[10px] sm:text-sm leading-tight"
                 : "text-foreground"
             }`}
           >
