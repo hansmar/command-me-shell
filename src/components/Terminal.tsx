@@ -45,8 +45,7 @@ const COMMANDS: Record<string, string[]> = {
     "  Languages     │ TypeScript, JavaScript, jQuery, PHP, HTML, CSS, Python",
     "  Frontend      │ React, Next.js, Tailwind CSS",
     "  Backend       │ Node.js, Oracle DB",
-    "  Tools         │ Git, Docker, Linux, CI/CD",
-    "  Cloud         │ AWS, Vercel, Supabase",
+    "  Tools         │ Git, VS Code, Linux, CI/CD",
     "",
     "════════════════════════════════════",
   ],
@@ -138,6 +137,7 @@ const Terminal = () => {
         ...lines,
         { type: "output", content: "" },
         { type: "input", content: `guest@portfolio:~$ ${cmd}` },
+        { type: "output", content: "" },
       ];
 
       if (trimmed === "clear") {
