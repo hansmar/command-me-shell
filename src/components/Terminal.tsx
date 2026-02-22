@@ -135,7 +135,6 @@ const Terminal = () => {
       const trimmed = cmd.trim().toLowerCase();
       const newLines: TerminalLine[] = [
         ...lines,
-        { type: "output", content: "" },
         { type: "input", content: `guest@portfolio:~$ ${cmd}` },
         { type: "output", content: "" },
       ];
