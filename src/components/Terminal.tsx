@@ -13,7 +13,6 @@ const COMMANDS: Record<string, string[]> = {
     "  skills      - Technical skills",
     "  projects    - Things I've built",
     "  contact     - Get in touch",
-    "  socials     - Social media links",
     "  clear       - Clear terminal",
     "  help        - Show this message",
   ],
@@ -43,9 +42,9 @@ const COMMANDS: Record<string, string[]> = {
     "TECHNICAL SKILLS",
     "════════════════════════════════════",
     "",
-    "  Languages     │ TypeScript, JavaScript, Python",
+    "  Languages     │ TypeScript, JavaScript, jQuery, PHP, HTML, CSS, Python",
     "  Frontend      │ React, Next.js, Tailwind CSS",
-    "  Backend       │ Node.js, Express, PostgreSQL",
+    "  Backend       │ Node.js, Oracle DB",
     "  Tools         │ Git, Docker, Linux, CI/CD",
     "  Cloud         │ AWS, Vercel, Supabase",
     "",
@@ -78,17 +77,6 @@ const COMMANDS: Record<string, string[]> = {
     "",
     "────────────────────────────────────",
     "  Feel free to reach out!",
-  ],
-  socials: [
-    "SOCIAL LINKS",
-    "────────────────────────────────────",
-    "",
-    "  ► GitHub     github.com/hansmar",
-    "  ► LinkedIn   linkedin.com/in/hansmarpoulsen",
-    "  ► Facebook   facebook.com/hansmar",
-    "  ► Dev.to     dev.to/username",
-    "",
-    "────────────────────────────────────",
   ],
 };
 
@@ -148,6 +136,7 @@ const Terminal = () => {
       const trimmed = cmd.trim().toLowerCase();
       const newLines: TerminalLine[] = [
         ...lines,
+        { type: "output", content: "" },
         { type: "input", content: `guest@portfolio:~$ ${cmd}` },
       ];
 
