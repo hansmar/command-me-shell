@@ -114,8 +114,6 @@ const WELCOME_MESSAGE: string[] = [
   "",
   '  Welcome to my terminal. Type "help" to get started.',
   "",
-  "  guest@portfolio:~$ ▌",
-  "",
 ];
 
 const Terminal = () => {
