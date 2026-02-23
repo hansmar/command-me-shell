@@ -42,7 +42,7 @@ const COMMANDS: Record<string, string[]> = {
     "TECHNICAL SKILLS",
     "════════════════════════════════════",
     "",
-    "  Languages     │ JavaScript, PHP, HTML, CSS, Python",
+    "  Languages     │ JavaScript, PHP, Python",
     "  Frontend      │ Twig, SDC, React, Behaviors",
     "  Backend       │ Node.js, Oracle DB",
     "  Tools         │ Git, VS Code, Drupal",
@@ -259,7 +259,7 @@ const Terminal = () => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full bg-transparent text-foreground outline-none caret-transparent font-mono text-xs sm:text-sm"
+              className="w-full bg-transparent text-foreground outline-none caret-transparent font-mono text-[16px] sm:text-sm"
               autoFocus
               spellCheck={false}
               autoComplete="off"
