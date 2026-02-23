@@ -56,8 +56,8 @@ const COMMANDS: Record<string, string[]> = {
     "  [01] kvf.fo",
     "       Drupal CMS Full-Stack Development",
     "",
-    "  [02] gluggin.kvf.fo",
-    "       Drupal CMS Full-Stack Development",
+  "  [02] Gluggin. Intranet hjá KVF",
+       "       Drupal CMS Full-Stack Development",
     "",
     "  [03] VIT appin",
     "       View development and app registration/requirements",
@@ -256,7 +256,7 @@ const Terminal = () => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full bg-transparent text-foreground outline-none caret-transparent font-mono text-base sm:text-sm"
+              className="w-full bg-transparent text-foreground outline-none caret-transparent font-mono text-xs sm:text-sm"
               autoFocus
               spellCheck={false}
               autoComplete="off"
