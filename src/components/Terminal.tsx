@@ -60,7 +60,7 @@ const COMMANDS: Record<string, string[]> = {
        "       Drupal CMS Full-Stack Development",
     "",
     "  [03] VIT appin",
-    "       View development and app registration/requirements",
+    "       View development",
     "",
     "  [04] This site",
     "       A bit back and forth with AI",
@@ -103,7 +103,7 @@ const WELCOME_ART_COMPACT: string[] = [
 
 const WELCOME_MESSAGE: string[] = [
   "",
-  '  Welcome to my terminal. Type "help" to get started.',
+  'Welcome to my terminal. Type "help" to get started.',
   "",
 ];
 
