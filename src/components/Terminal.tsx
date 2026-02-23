@@ -136,7 +136,6 @@ const Terminal = () => {
       const newLines: TerminalLine[] = [
         ...lines,
         { type: "input", content: `guest@portfolio:~$ ${cmd}` },
-        { type: "output", content: "" },
       ];
 
       if (trimmed === "clear") {
